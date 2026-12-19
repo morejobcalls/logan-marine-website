@@ -50,3 +50,8 @@ Screenshot the GoDaddy DNS page before and after.
 
 ## Roll back (if anything is wrong)
 In GoDaddy: delete the 4 GitHub A and 4 AAAA records, restore `A @ 162.241.242.50`, set `www` CNAME back to `loganmarine.com`. The old WordPress site is untouched on its host for 30 days.
+
+
+## Price tool page
+- `instant-quote/index.html` is hand-built (not made by `_src/build.py`): delete its `<meta name="robots" content="noindex, nofollow">` line at go-live.
+- Before go-live: publish GHL #010/#011 + activate triggers, swap the E1 video link (see `14 - Instant Price Tool 2026-12/ghl/`).
