@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instant Quote: Design Your Dock | Logan Marine</title>
+<meta name="description" content="Pick a Logan Marine dock layout, make it yours, and get your ballpark price sent to your inbox in under two minutes. Wilmington, Hampstead, Southport and the Cape Fear coast.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/price-tool/price-tool.css">
+</head>
+<body>
+<div class="stage">
+<div class="card">
+
+  <!-- STEP 0: HERO (David's mockup) -->
+  <section class="step on" data-step="0">
+    <div class="brand"><span class="rule"></span><img src="../assets/price-tool/img/wordmark-white.png" alt="Logan Marine"><span class="rule r"></span></div>
+    <h1>Your Waterfront.<br>Your Vision.</h1>
+    <p class="sub">Discover what it could cost<br>to bring it to life.</p>
+    <div class="glowline"></div>
+    <p class="lead">Pick a layout, tap a few options, and get your ballpark price sent straight to your inbox. Less than two minutes.</p>
+    <div class="steps3">
+      <div><svg viewBox="0 0 40 40" fill="none" stroke-width="1.6"><path d="M6 22h28M9 22v6M31 22v6M14 22v-6h12v6M12 16h16"/><path d="M4 31c3 0 3-2 6-2s3 2 6 2 3-2 6-2 3 2 6 2 3-2 6-2"/></svg><b>Choose<br>your layout</b></div>
+      <div><svg viewBox="0 0 40 40" fill="none" stroke-width="1.6"><path d="M6 12h28M6 20h28M6 28h28"/><circle cx="26" cy="12" r="3" fill="#0a1f5c"/><circle cx="14" cy="20" r="3" fill="#0a1f5c"/><circle cx="22" cy="28" r="3" fill="#0a1f5c"/></svg><b>Make it<br>yours</b></div>
+      <div><svg viewBox="0 0 40 40" fill="none" stroke-width="1.6"><rect x="8" y="6" width="24" height="28" rx="3"/><path d="M8 13h24M13 19h6M13 25h4M23 21h5v8h-5z"/></svg><b>Get your<br>ballpark</b></div>
+    </div>
+    <button class="btn" data-next>Get My Price <span aria-hidden="true">&rarr;</span></button>
+    <p class="fine">&#9719; Less than 2 minutes &nbsp;&bull;&nbsp; No typing until the end</p>
+  </section>
+
+  <!-- STEP 1: SERIES (David 12/18: show the middle size of each of the 6 series, one tap) -->
+  <section class="step" data-step="1">
+    <div class="top"><button class="back" data-back>&larr; Back</button><div class="dots"></div><span style="width:52px"></span></div>
+    <h2 class="q">Which layout catches your eye?</h2>
+    <p class="qsub">Six of our layouts, named after places on our coast. Tap the one closest to what you picture.</p>
+    <div class="grid" id="series"></div>
+  </section>
+
+  <!-- STEP 2: SIZE (David 12/18: tap a series, then see its 3 sizes; the size sets the budget) -->
+  <section class="step" data-step="2">
+    <div class="top"><button class="back" data-back>&larr; Back</button><div class="dots"></div><span style="width:52px"></span></div>
+    <h2 class="q">Pick your <span class="pickName">layout</span></h2>
+    <p class="qsub">Same style, three sizes. Bigger lots usually fit the bigger ones. Not sure? Pick the middle one.</p>
+    <div class="grid" id="sizes"></div>
+  </section>
+
+  <!-- STEP 3: PIER LENGTH (David 12/18: "nine times out of ten the access pier is where most of the money is") -->
+  <section class="step" data-step="3">
+    <div class="top"><button class="back" data-back>&larr; Back</button><div class="dots"></div><span style="width:52px"></span></div>
+    <div class="photo"><img src="../assets/price-tool/img/walk-long-marsh.jpg" alt="A Logan Marine access pier crossing the marsh"><em>Your access pier</em></div>
+    <h2 class="q">About how long is your pier?</h2>
+    <p class="qsub">From your yard out to the water. A rough guess is perfect.</p>
+    <div class="opts" id="walk"></div>
+  </section>
+
+  <!-- STEP 4: A FEW OPTIONS (David 12/18: "just a few options... quick and easy") -->
+  <section class="step" data-step="4">
+    <div class="top"><button class="back" data-back>&larr; Back</button><div class="dots"></div><span style="width:52px"></span></div>
+    <h2 class="q">Anything you'd want on it?</h2>
+    <p class="qsub">Tap what you'd want. Skip it if you're not sure.</p>
+    <div class="chips" id="features"></div>
+    <button class="btn" data-next>Continue <span aria-hidden="true">&rarr;</span></button>
+  </section>
+
+  <!-- STEP 5: CONTACT GATE (David's "nobody receives pricing without") -->
+  <section class="step" data-step="5">
+    <div class="top"><button class="back" data-back>&larr; Back</button><div class="dots"></div><span style="width:52px"></span></div>
+    <h2 class="q">Where should we send your price?</h2>
+    <p class="qsub">Your ballpark price goes straight to your inbox. We don't post our pricing online.</p>
+    <form class="form" id="lead" novalidate>
+      <div class="hp" aria-hidden="true"><label>Company website<input name="company_website" tabindex="-1" autocomplete="off"></label></div>
+      <label>First &amp; last name<input name="name" autocomplete="name" required></label>
+      <label>Mobile phone<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Property address<input name="address" autocomplete="street-address" required>
+        <div class="hint">So David can pull up your lot on the county map. Street and town is fine.</div></label>
+      <label class="consent"><input type="checkbox" name="consent" required>
+        <span>Yes, Logan Marine can text and email me about my dock, including by automated means. Msg &amp; data rates may apply. Reply STOP to opt out. Consent isn't required to buy.</span></label>
+      <div class="err" id="err"></div>
+      <button class="btn" type="submit" style="margin-top:4px">Send My Price <span aria-hidden="true">&rarr;</span></button>
+      <p class="fine" style="letter-spacing:.06em;text-transform:none">We never share your information.</p>
+    </form>
+  </section>
+
+  <!-- STEP 6: ON ITS WAY + BOOK (David 12/18: no pricing on the web; ballpark goes by email; offer the consultation here) -->
+  <section class="step" data-step="6">
+    <div class="brand"><span class="rule"></span><img src="../assets/price-tool/img/wordmark-white.png" alt="Logan Marine" style="height:48px"><span class="rule r"></span></div>
+
+    <div class="reveal" style="margin-top:18px">
+      <p class="k">Check your inbox</p>
+      <h2 id="rvTitle">Your ballpark is on its way</h2>
+      <p class="picks" id="rvPicks"></p>
+      <p class="sent" id="rvSent">Your ballpark price is on its way to your inbox.</p>
+    </div>
+
+    <div class="missing">
+      <h3>A ballpark is a start.<br>Your lot decides the real number.</h3>
+      <p>No calculator can see your lot. These are the things that turn a range into a real number:</p>
+      <ul class="cant">
+        <li><span class="n">1</span><span><b>Your real walk to the water.</b> How far it is across the marsh to water deep enough for a boat.</span></li>
+        <li><span class="n">2</span><span><b>Depth at low tide</b> where the dock ends.</span></li>
+        <li><span class="n">3</span><span><b>What's under the mud.</b> It decides how deep the pilings go.</span></li>
+        <li><span class="n">4</span><span><b>What CAMA allows on your lot:</b> how far out, how wide, how close to your neighbor's line.</span></li>
+        <li><span class="n">5</span><span><b>The power run</b> from your house to the dock.</span></li>
+      </ul>
+    </div>
+
+    <div class="offer">
+      <img src="../assets/price-tool/img/hero-masonboro.jpg" alt="A covered Logan Marine dock at dusk">
+      <div class="in">
+        <h4>Want the real number?<br>Sit down with David.</h4>
+        <p>Come by our office or meet David on your property for a Waterfront Consultation: see docks we've built, design yours together, and leave with a real quote.</p>
+        <a class="btn" id="bookBtn" href="#" style="text-decoration:none;font-size:17px">Pick a Time With David <span aria-hidden="true">&rarr;</span></a>
+        <button class="btn ghost" id="textBtn" style="margin-top:12px">I'd rather David just text me</button>
+        <p class="thanks" id="textThanks">Done. David will text you shortly from (910) 541-9769.</p>
+        <p class="precall">Heads up: David may call from <b>(910) 541-9769</b> to check a couple of things about your lot. Save the number so you know it's him.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="creds"><span>13 years</span><span>200+ jobs</span><span>Google 4.9&#9733;</span><span>NC License 74511</span><span>2022 SBA Subcontractor of the Year</span></div>
+</div>
+</div>
+
+<script src="../assets/price-tool/price-tool.js"></script>
+</body>
+</html>
