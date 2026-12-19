@@ -299,3 +299,37 @@ h1,h2,h3,h4,.trust b,.brand-name,.fbrand b,.feature span,.vid figcaption,.faq su
 @media(min-width:600px){.brand-sub .bs-long{display:inline}}
 @media(max-width:899px){.fgrid{grid-template-columns:1fr 1fr;gap:28px 18px}.fgrid>div:first-child{grid-column:1/-1}.fgrid>div:last-child{grid-column:1/-1}}
 a[href^="tel:"],a[href^="sms:"]{white-space:nowrap}
+
+/* ---------- Waterfront Consultation popup (assets/consult.js) ---------- */
+.cz{position:fixed;inset:0;z-index:300;background:rgba(7,26,54,.72);display:none;align-items:flex-end;justify-content:center;padding:0}
+.cz.open{display:flex}
+@media(min-width:640px){.cz{align-items:center;padding:24px}}
+.cz-card{position:relative;background:var(--ivory);width:100%;max-width:560px;max-height:94vh;overflow:auto;border-radius:16px 16px 0 0;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+@media(min-width:640px){.cz-card{border-radius:16px}}
+.cz-head{position:sticky;top:0;background:var(--navy);padding:16px 56px 14px 22px;z-index:1}
+.cz-eye{font:600 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#fff}
+.cz-bar{height:4px;background:rgba(255,255,255,.18);border-radius:4px;margin-top:12px;overflow:hidden}
+.cz-bar span{display:block;height:100%;width:0;background:var(--signal);transition:width .3s}
+.cz-x{position:absolute;top:8px;right:10px;z-index:2;background:none;border:0;color:#fff;font-size:30px;line-height:1;width:40px;height:40px;cursor:pointer}
+.cz-body{padding:22px 22px 26px}
+.cz-h{font-size:1.9rem;margin-bottom:.3em}
+.cz-sub{color:var(--muted);font-size:.98rem;margin-bottom:18px}
+.cz-q{font:600 1.15rem/1.35 var(--sans);color:var(--navy);margin-bottom:6px}
+.cz-s{color:var(--muted);font-size:.92rem;margin-bottom:12px}
+.cz-chips{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+@media(min-width:480px){.cz-chips{grid-template-columns:1fr 1fr}}
+.cz-chip{font:500 1rem var(--sans);text-align:left;padding:15px 16px;border:1.5px solid var(--line);background:#fff;border-radius:10px;color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+.cz-chip:hover{border-color:var(--sky)}
+.cz-chip.on{border-color:var(--navy);background:var(--navy);color:#fff}
+.cz-back{margin-top:16px;background:none;border:0;color:var(--muted);font:500 .95rem var(--sans);cursor:pointer;padding:6px 0}
+.cz-form{display:grid;gap:12px;margin-top:12px}
+.cz-form label{display:grid;gap:5px;font:600 .85rem var(--sans);color:var(--navy)}
+.cz-form input{font:400 1rem var(--sans);padding:13px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;width:100%}
+.cz-form input:focus{outline:0;border-color:var(--sky)}
+.cz-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cz-hp{position:absolute;left:-9999px;width:1px;height:1px}
+.cz-err{color:var(--red);font-size:.92rem;margin:0}
+.cz-go{margin-top:4px;font:700 1.05rem var(--sans);padding:16px;border:0;border-radius:10px;background:var(--signal);color:var(--navy);cursor:pointer}
+.cz-go:hover{background:var(--signal-2)}
+.cz-fine{font-size:.8rem;color:var(--muted);margin:6px 0 0}
+.cz-cal{width:100%;height:640px;border:0;border-radius:10px;background:#fff;margin-top:10px}

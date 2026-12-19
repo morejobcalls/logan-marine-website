@@ -397,6 +397,7 @@ def render(p):
 {footer()}
 {actionbar()}
 <script src="@/assets/site.js" defer></script>
+<script src="@/assets/consult.js" defer></script>
 </body>
 </html>
 '''
