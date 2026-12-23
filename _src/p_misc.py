@@ -23,8 +23,8 @@ def home():
         for p, b, a, f in [(p, a, b, f) for p, a, b, f in feats]) + "</div>"
     body = (hero("Marine Construction Contractor in Wilmington, NC",
                  "Docks, piers, gazebos, boat lifts, bulkheads and marinas, built on hammer-driven pilings by our own crews.",
-                 "DSC_0953-scaled.webp", eyebrow="Serving the Cape Fear coast since 2013", alt="Pier and covered gazebo built by Logan Marine near Wilmington, NC")
-            + trust()
+                 "DSC_0953-scaled.webp", eyebrow="Serving the Cape Fear coast since 2013", alt="Pier and covered gazebo built by Logan Marine near Wilmington, NC", tag=True)
+            + strip() + trust() + clients()
             + sec(head2("What we build", "Services", "Residential and commercial marine construction across New Hanover, Brunswick, Pender and Onslow Counties.") + service_cards(SERVICES[:8])
                   + f'<p style="margin-top:22px"><a href="@/services/">See all services</a> &middot; <a href="@/marinas/">Marinas</a> &middot; <a href="@/boardwalks/">Boardwalks</a> &middot; <a href="@/bridges/">Bridges</a></p>', cls="sand")
             + sec('<div class="split"><div class="prose"><span class="eyebrow">Get My Price</span><h2>See a ballpark for your dock before you call</h2>'

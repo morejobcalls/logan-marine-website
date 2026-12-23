@@ -125,7 +125,12 @@ ABOUT = [
 
 # ---------------------------------------------------------------- chrome
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;600;700&display=swap">')
+         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap">')
+
+def brand_lockup():
+    """Circle signal-flag logo + the script "Logan / MARINE" wordmark (always the PNG, never a font)."""
+    return ('<img class="flag" src="@/assets/brand/logo-192.webp" width="48" height="48" alt="">'
+            '<img class="wm" src="@/assets/brand/wordmark-navy.png" width="763" height="416" alt="Logan Marine">')
 
 def dd(items):
     return '<ul class="dd">' + "".join(f'<li><a href="@/{p}">{esc(n)}</a></li>' for p, n, *_ in items) + "</ul>"
@@ -143,14 +148,13 @@ def header():
            f'<div class="tb-items"><span><a href="{BOOKING_URL}" target="_blank" rel="noopener">Book a Waterfront Consultation</a></span>'
            f'<span>{tel()}</span></div></div></div>')
     hdr = (f'<header class="site-header"><div class="wrap">'
-           f'<a class="brand" href="@/" aria-label="Logan Marine home"><img src="@/assets/brand/logo-96.webp" width="46" height="46" alt="Logan Marine logo">'
-           f'<span><span class="brand-name">Logan Marine</span><span class="brand-sub"><span class="bs-long">Marine Construction &middot; </span>Wilmington, NC</span></span></a>'
+           f'<a class="brand" href="@/" aria-label="Logan Marine home">{brand_lockup()}</a>'
            f'{nav}<div class="hdr-cta">{tel(cls="hdr-phone")}{btn_price()}'
            f'<button class="menu-btn" type="button" data-menu-open aria-label="Open menu">{ICON["menu"]}</button></div></div></header>')
     def grp(title, items):
         return f'<details><summary>{title}</summary><ul>' + "".join(f'<li><a href="@/{p}">{esc(n)}</a></li>' for p, n, *_ in items) + "</ul></details>"
     mnav = (f'<div class="mnav" id="mnav" aria-label="Menu"><div class="mnav-top">'
-            f'<a class="brand" href="@/"><img src="@/assets/brand/logo-96.webp" width="46" height="46" alt="Logan Marine logo"><span class="brand-name">Logan Marine</span></a>'
+            f'<a class="brand" href="@/" aria-label="Logan Marine home">{brand_lockup()}</a>'
             f'<button class="menu-btn" type="button" data-menu-close aria-label="Close menu">{ICON["x"]}</button></div>'
             f'<a class="mnav-link" href="@/">Home</a>'
             f'{grp("Services", [("services/", "All Services")] + SERVICES)}{grp("Areas We Serve", AREAS)}{grp("Our Work", WORK)}{grp("About", ABOUT)}'
@@ -165,8 +169,11 @@ def footer():
     svc = "".join(f'<li><a href="@/{p}">{esc(n)}</a></li>' for p, n, *_ in SERVICES)
     ar = "".join(f'<li><a href="@/{p}">{esc(n)}</a></li>' for p, n in AREAS)
     co = "".join(f'<li><a href="@/{p}">{esc(n)}</a></li>' for p, n in ABOUT[:3] + [("testimonials/", "Testimonials"), ("videos/", "Videos"), ("career-opportunities/", "Careers"), ("privacy-policy/", "Privacy Policy")])
-    return (f'<footer class="site-footer"><div class="stripe"></div><div class="wrap"><div class="fgrid">'
-            f'<div><div class="fbrand"><img src="@/assets/brand/logo-192.webp" width="62" height="62" alt="" loading="lazy"><b>Logan Marine</b></div>'
+    return (f'<footer class="site-footer"><div class="sig"><div class="wrap">'
+            f'<img class="wm" src="@/assets/brand/wordmark-white.png" width="763" height="416" alt="Logan Marine" loading="lazy">'
+            f'<div class="sig-cz">Design <i>|</i> Build</div><div class="sig-tag">Vitalizing your waterfront real estate</div></div></div>'
+            f'<div class="wrap"><div class="fgrid">'
+            f'<div><div class="fbrand"><img src="@/assets/brand/logo-192.webp" width="62" height="62" alt="" loading="lazy"><b>Dock Solid</b></div>'
             f'<address class="nap">Logan Marine LLC<br>{esc(STREET)}<br>{CITY}, {REGION} {ZIP}<br>{tel()}<br><a href="mailto:{EMAIL}">{EMAIL}</a></address>'
             f'<p style="margin-top:14px">NC License #{LICENSE}<br>Serving New Hanover, Brunswick, Pender and Onslow Counties</p>'
             f'<p><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram @loganmarinenc</a></p></div>'
@@ -176,8 +183,10 @@ def footer():
             f'<span>Ballpark prices from the price tool are sent by email, never shown on this site.</span></div></div></footer>')
 
 # ---------------------------------------------------------------- components
-def hero(h1, lead, image, eyebrow="", alt="", size="", ctas="price", crumbs=None, note=True):
+def hero(h1, lead, image, eyebrow="", alt="", size="", ctas="price", crumbs=None, note=True, tag=False):
     eb = f'<span class="eyebrow">{eyebrow}</span>' if eyebrow else ""
+    if tag:
+        eb = '<span class="hero-tag">Design <i>|</i> Build</span>' + eb
     cr = ""
     if crumbs:
         cr = '<nav class="crumbs" aria-label="Breadcrumb"><a href="@/">Home</a>' + "".join(
@@ -202,6 +211,20 @@ def trust():
             f'<li><b>{GOOGLE_RATING}&#9733;</b>Google rating</li>'
             f'<li><b>#{LICENSE}</b>NC contractor license</li>'
             '<li class="full"><b>2022 SBA</b>Subcontractor of the Year</li></ul></section>')
+
+STRIP = [("docking-facilities/", "Docking"), ("bulkheads/", "Bulkheads"), ("marinas/", "Marinas"), ("bridges/", "Bridges")]
+CLIENTS = "LDI, Salters Haven, Sloop Point Marina, Helms Port, ECC, USMC, DRH, CWC"
+
+def strip():
+    """Royal-blue gradient band with the pipe-separated service list (style board direction A)."""
+    return ('<nav class="strip" aria-label="What we build"><ul>'
+            + "".join(f'<li><a href="@/{p}">{esc(n)}</a></li>' for p, n in STRIP) + "</ul></nav>")
+
+def clients():
+    """Client-logo strip from the portfolio (one image; split into two rows on phones by CSS)."""
+    return (f'<section class="clients" aria-label="Clients"><div class="wrap">'
+            f'<img src="@/assets/brand/clients.webp" width="2200" height="264" alt="{CLIENTS}" loading="lazy">'
+            f'<span class="cl-row cl-1" aria-hidden="true"></span><span class="cl-row cl-2" aria-hidden="true"></span></div></section>')
 
 def sec(inner, cls="", wrap_cls="wrap", id_=""):
     i = f' id="{id_}"' if id_ else ""
@@ -380,7 +403,7 @@ def render(p):
 <meta property="og:image" content="{abs_img(p["og"], 1600)}">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b2346">
+<meta name="theme-color" content="#011341">
 <link rel="icon" type="image/png" sizes="32x32" href="@/assets/brand/favicon-32.png">
 <link rel="apple-touch-icon" href="@/assets/brand/apple-touch-icon.png">
 {FONTS}
