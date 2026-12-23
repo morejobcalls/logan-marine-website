@@ -7,7 +7,7 @@ const LEAD_ENDPOINT = 'https://logan-lead-relay.spencer-80c.workers.dev/lead';
 // Optional website-only tracked number. When set (digits only, e.g. '9105551234'), every
 // visible phone link marked data-phone is swapped to it. The NAP in the page schema keeps
 // the main office number on purpose (consistent NAP for Google).
-const TRACKED_PHONE = '';
+const TRACKED_PHONE = '9109944702';
 
 (function () {
   'use strict';

@@ -7,7 +7,7 @@
   var CAL_ID = '7F3sbUv4JO7P6gSHOf8q';
   var WIDGET = 'https://api.leadconnectorhq.com/widget/booking/' + CAL_ID;
   var ENDPOINT = (typeof LEAD_ENDPOINT !== 'undefined' && LEAD_ENDPOINT) || 'https://logan-lead-relay.spencer-80c.workers.dev/lead';
-  var PHONE = '910-319-7690';
+  var PHONE = (typeof TRACKED_PHONE !== 'undefined' && /^\d{10}$/.test(TRACKED_PHONE)) ? TRACKED_PHONE.replace(/(\d{3})(\d{3})(\d{4})/, '$1-$2-$3') : '910-319-7690';
   var Q = [
     { k: 'project', q: 'What are you planning?', o: ['New dock & pier', 'Boat lift', 'Bulkhead or seawall', 'Repair or rebuild', 'Gazebo or add-on', 'Commercial or marina'] },
     { k: 'pier', q: 'About how long is your pier, or will it be?', s: 'From the high ground to the end of the dock. A guess is fine.', o: ['Under 75 ft', '75 to 150 ft', '150 to 300 ft', 'Over 300 ft', 'Not sure yet'] },
