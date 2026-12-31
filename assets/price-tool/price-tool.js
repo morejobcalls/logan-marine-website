@@ -73,11 +73,11 @@
   });
 
   function card(img,title,blurb){
-    return '<div class="pic"><img src="'+IMG+img+'" alt="'+esc(title)+' plan" loading="lazy"></div><b>'+esc(title)+'</b><span>'+esc(blurb)+'</span>';
+    return '<div class="pic"><img src="'+IMG+img+'" alt="'+esc(title)+' plan" decoding="async"></div><b>'+esc(title)+'</b><span>'+esc(blurb)+'</span>';
   }
   SERIES.forEach(function(sr){
     var b=document.createElement('button'); b.className='lay'; b.type='button';
-    b.innerHTML=card(sr.id+'-2.png', sr.name, sr.blurb);
+    b.innerHTML=card(sr.id+'-2.webp', sr.name, sr.blurb);
     b.onclick=function(){ S.series=sr.id; S.layout=null; [].forEach.call(document.querySelectorAll('#series .lay'),function(x){x.classList.remove('on')}); b.classList.add('on');
       [].forEach.call(document.querySelectorAll('.pickName'),function(x){x.textContent=sr.name}); drawSizes(); setTimeout(function(){go(2)},220); };
     $('#series').appendChild(b);
@@ -87,7 +87,7 @@
     SIZES.forEach(function(sz){
       var id=S.series+'-'+sz.n;
       var b=document.createElement('button'); b.className='lay'; b.type='button';
-      b.innerHTML=card(id+'.png', seriesName()+' '+sz.name, DESC[id]||sz.blurb);
+      b.innerHTML=card(id+'.webp', seriesName()+' '+sz.name, DESC[id]||sz.blurb);
       b.onclick=function(){ S.layout=id; [].forEach.call(box.querySelectorAll('.lay'),function(x){x.classList.remove('on')}); b.classList.add('on'); setTimeout(function(){go(3)},220); };
       box.appendChild(b);
     });
@@ -198,5 +198,12 @@
     b.style.display='none'; $('#textThanks').style.display='block'; track('text_me');
   });
   function track(name){ try{ if(window.fbq) fbq('trackCustom','PriceTool_'+name); }catch(e){} }
+  // Fetch every picture up front (about 0.5 MB in all) so the next screen is already there when they tap.
+  (function(){
+    var names=['walk-long-marsh.webp','hero-masonboro.webp'];
+    ['creekside','shoreline','masonboro','ocracoke','hatteras','flagship'].forEach(function(s){ names.unshift(s+'-2.webp'); names.push(s+'-1.webp',s+'-3.webp'); });
+    var keep=[]; function load(){ names.forEach(function(n){ var i=new Image(); i.decoding='async'; i.src=IMG+n; keep.push(i); }); window.__ptImgs=keep; }
+    if(document.readyState==='complete') load(); else window.addEventListener('load',load);
+  })();
   go(0);
 })();
