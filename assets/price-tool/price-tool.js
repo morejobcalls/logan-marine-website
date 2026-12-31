@@ -126,6 +126,16 @@
       .then(function(r){ return r.json().catch(function(){return {ok:false}}).then(function(j){ j._status=r.status; return j; }); });
   }
 
+  // Phone formats as they type: (910) 555-0123. A leading 1 is dropped.
+  (function(){
+    var ph=$('#lead').elements.phone;
+    function fmt(){
+      var d=ph.value.replace(/\D/g,''); if(d.length>10&&d[0]==='1') d=d.slice(1); d=d.slice(0,10);
+      ph.value = d.length>6 ? '('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6) : d.length>3 ? '('+d.slice(0,3)+') '+d.slice(3) : d;
+    }
+    ph.addEventListener('input',fmt); ph.addEventListener('blur',fmt); ph.addEventListener('change',fmt);
+  })();
+
   $('#lead').addEventListener('submit',function(e){
     e.preventDefault();
     var f=this, v=function(n){return (f.elements[n].value||'').trim()};
@@ -135,7 +145,6 @@
     else if(!/^[2-9]\d{2}[2-9]\d{6}$/.test(digits)) err='Please enter a valid 10-digit mobile number.';
     else if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v('email'))) err='Please enter a valid email so we can send your ballpark.';
     else if(v('address').length<6) err='Please add your property address (street and town is fine).';
-    else if(!f.elements.consent.checked) err='Please check the box so David can text you your details.';
     $('#err').textContent=err; if(err) return;
 
     S.lead={name:v('name'), phone:digits, email:v('email'), address:v('address')};

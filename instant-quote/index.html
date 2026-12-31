@@ -73,15 +73,13 @@
     <form class="form" id="lead" novalidate>
       <div class="hp" aria-hidden="true"><label>Company website<input name="company_website" tabindex="-1" autocomplete="off"></label></div>
       <label>First &amp; last name<input name="name" autocomplete="name" required></label>
-      <label>Mobile phone<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+      <label>Mobile phone<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(910) 555-0123" maxlength="14" required></label>
       <label>Email<input name="email" type="email" autocomplete="email" required></label>
       <label>Property address<input name="address" autocomplete="street-address" required>
         <div class="hint">So David can pull up your lot on the county map. Street and town is fine.</div></label>
-      <label class="consent"><input type="checkbox" name="consent" required>
-        <span>Yes, Logan Marine can text and email me about my dock, including by automated means. Msg &amp; data rates may apply. Reply STOP to opt out. Consent isn't required to buy.</span></label>
       <div class="err" id="err"></div>
       <button class="btn" type="submit" style="margin-top:4px">Send My Price <span aria-hidden="true">&rarr;</span></button>
-      <p class="fine" style="letter-spacing:.06em;text-transform:none">We never share your information.</p>
+      <p class="fine" style="letter-spacing:.02em;text-transform:none;font-size:11.5px">By tapping Send My Price, you agree Logan Marine can text and email you about your dock, including by automated means. Msg &amp; data rates may apply. Reply STOP to opt out. Consent isn't required to buy. We never share your information. <a href="../privacy-policy/" style="color:inherit">Privacy Policy</a></p>
     </form>
   </section>
 
