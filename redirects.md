@@ -28,7 +28,7 @@
 | /testimonials/ | same | same |
 | /about-us/ | same | same |
 | /schedule-consultation/ | same | same |
-| /career-opportunities/ | same | same |
+| /career-opportunities/ | /about-us/ | 301 (David 12/23: careers page retired; the repo holds a forwarding stub) |
 | /privacy-policy/ | same | same |
 | /page-sitemap.xml (Yoast) | /page-sitemap.xml | kept (same list as /sitemap.xml) |
 | /sitemap_index.xml (Yoast) | /sitemap_index.xml | kept, points to /sitemap.xml |

@@ -24,6 +24,5 @@ KEPT  /testimonials/  |  Customer Testimonials | Logan Marine Wilmington NC Mari
 KEPT  /how-to-find/  |  Find A Qualified Marine Construction | Logan Marine NC
 KEPT  /faq/  |  Marine Construction FAQs | Marine Contractor Wilmington NC
 KEPT  /schedule-consultation/  |  Schedule a Consultation | Logan Marine Construction
-KEPT  /career-opportunities/  |  Career Opportunities - Logan Marine Wilmington
 KEPT  /privacy-policy/  |  Privacy Policy | Logan Marine NC
 KEPT  /videos/  |  Marine Construction Project Videos | Logan Marine Wilmington NC

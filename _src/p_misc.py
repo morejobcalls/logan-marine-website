@@ -23,8 +23,8 @@ def home():
         for p, b, a, f in [(p, a, b, f) for p, a, b, f in feats]) + "</div>"
     body = (hero("Marine Construction Contractor in Wilmington, NC",
                  "Docks, piers, gazebos, boat lifts, bulkheads and marinas, built on hammer-driven pilings by our own crews.",
-                 "DSC_0953-scaled.webp", eyebrow="Serving the Cape Fear coast since 2013", alt="Pier and covered gazebo built by Logan Marine near Wilmington, NC")
-            + trust()
+                 "DSC_0953-scaled.webp", eyebrow="Serving the Cape Fear coast since 2013", alt="Pier and covered gazebo built by Logan Marine near Wilmington, NC", tag=True)
+            + strip() + trust() + clients()
             + sec(head2("What we build", "Services", "Residential and commercial marine construction across New Hanover, Brunswick, Pender and Onslow Counties.") + service_cards(SERVICES[:8])
                   + f'<p style="margin-top:22px"><a href="@/services/">See all services</a> &middot; <a href="@/marinas/">Marinas</a> &middot; <a href="@/boardwalks/">Boardwalks</a> &middot; <a href="@/bridges/">Bridges</a></p>', cls="sand")
             + sec('<div class="split"><div class="prose"><span class="eyebrow">Get My Price</span><h2>See a ballpark for your dock before you call</h2>'
@@ -60,7 +60,7 @@ def about():
             + sec('<div class="owner">' + f'<img src="@/assets/brand/david-logan-900.webp" srcset="@/assets/brand/david-logan-480.webp 480w, @/assets/brand/david-logan-900.webp 900w" sizes="(min-width:900px) 360px, 100vw" width="900" height="1200" alt="David Logan, founder of Logan Marine" loading="lazy">'
                   '<div class="prose"><span class="eyebrow">Founder &middot; Design/Build Contractor</span><h2>David Logan</h2>'
                   "<p>Founded by J. David Logan, our journey began with a simple vision: merge craftsmanship with passion. Since 2013 we've built on the waters of the Cape Fear coast with a steady commitment to quality.</p>"
-                  "<p>David has 25+ years in construction and oversees every Logan Marine project. Logan Marine has completed 200+ waterfront jobs, holds NC contractor license #" + LICENSE + ", and was named the 2022 SBA Subcontractor of the Year.</p>"
+                  "<p>David oversees every Logan Marine project. In 13 years Logan Marine has completed 200+ waterfront jobs, holds NC contractor license #" + LICENSE + ", and was named the 2022 SBA Subcontractor of the Year.</p>"
                   f'<div class="btn-row">{btn_book(cls="btn btn-navy")}</div></div></div>')
             + sec('<div class="prose">'
                   "<h2>Our expertise</h2><p>Backed by over 225,000 hours of combined experience, our team knows every part of construction, from the precision of custom building to the toughness marine projects demand.</p>"
@@ -255,4 +255,4 @@ def videos():
 
 
 def register():
-    about(); testimonials(); how_to_find(); faq(); consult(); careers(); privacy(); videos()
+    about(); testimonials(); how_to_find(); faq(); consult(); privacy(); videos()
