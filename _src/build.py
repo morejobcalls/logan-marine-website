@@ -68,7 +68,7 @@ ICON = {
 }
 
 def tel(label=None, cls="", icon=False):
-    t = f'<span data-phone-text>{PHONE}</span>' if label is None else esc(label)
+    t = f'<span data-phone-text>{PHONE}</span>' if label is None else esc(label).replace(PHONE, f'<span data-phone-text>{PHONE}</span>')
     i = ICON["phone"] if icon else ""
     c = f' class="{cls}"' if cls else ""
     return f'<a{c} href="tel:+1{PHONE_DIGITS}" data-phone="tel">{i}{t}</a>'
@@ -76,7 +76,7 @@ def tel(label=None, cls="", icon=False):
 def sms(label="Text us", cls="", icon=False):
     i = ICON["sms"] if icon else ""
     c = f' class="{cls}"' if cls else ""
-    return f'<a{c} href="sms:+1{PHONE_DIGITS}" data-phone="sms">{i}{esc(label)}</a>'
+    return f'<a{c} href="sms:+1{PHONE_DIGITS}" data-phone="sms">{i}{esc(label).replace(PHONE, f"<span data-phone-text>{PHONE}</span>")}</a>'
 
 def btn_price(label="Get My Price", cls="btn btn-price"):
     return f'<a class="{cls}" href="@/{PRICE_PATH}">{ICON["tag"]}{esc(label)}</a>'
