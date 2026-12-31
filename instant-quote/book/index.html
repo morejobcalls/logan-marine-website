@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow"><!-- stays noindex after go-live: this page only makes sense right after the price tool -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Ballpark Is On Its Way | Logan Marine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/price-tool/price-tool.css">
+<style>
+.step.on{display:block}
+.vs{display:grid;gap:12px;margin-top:22px}
+@media(min-width:620px){.vs{grid-template-columns:1fr 1fr}}
+.vs>div{border-radius:14px;padding:16px 16px 18px;border:1px solid rgba(223,228,238,.22);background:rgba(255,255,255,.06)}
+.vs>div.next{border-color:var(--gold);background:rgba(3,2,37,.6)}
+.vs .k{font:500 11px/1 Montserrat;letter-spacing:.24em;text-transform:uppercase;color:var(--silver-400)}
+.vs .next .k{color:var(--gold)}
+.vs h3{font:600 18px/1.25 Cinzel,serif;margin-top:8px}
+.vs ul{list-style:none;margin:10px 0 0;display:grid;gap:6px;font:300 14.5px/1.45 Montserrat;color:var(--silver-100)}
+.vs li::before{content:"\2022";color:var(--gold);margin-right:8px}
+.cal{margin-top:24px;background:#fff;border-radius:18px;overflow:hidden}
+.cal h2{font:600 clamp(20px,5vw,26px)/1.2 Cinzel,serif;color:var(--ink);text-align:center;padding:20px 16px 0;letter-spacing:.02em}
+.cal p{color:var(--muted);text-align:center;font:400 14.5px/1.5 Montserrat;padding:8px 18px 4px}
+.cal iframe{display:block;width:100%;height:860px;border:0;background:#fff}
+.alt{margin-top:18px;text-align:center}
+</style>
+</head>
+<body>
+<div class="stage">
+<div class="card">
+  <section class="step on">
+    <div class="brand"><span class="rule"></span><a href="../../"><img src="../../assets/price-tool/img/wordmark-white.png" alt="Logan Marine" style="height:48px"></a><span class="rule r"></span></div>
+
+    <div class="reveal" style="margin-top:18px">
+      <p class="k">Check your inbox</p>
+      <h1 id="rvTitle" style="font:600 22px/1.2 Cinzel,serif;text-align:center;margin-top:8px;letter-spacing:.03em;color:var(--ink)">Your ballpark is on its way</h1>
+      <p class="picks" id="rvPicks"></p>
+      <p class="sent" id="rvSent">Your ballpark price is on its way to your inbox. If you don't see it in a few minutes, check your spam folder.</p>
+    </div>
+
+    <div class="vs">
+      <div><p class="k">The ballpark (done)</p><h3>A range, by email</h3>
+        <ul><li>Based on the layout and options you picked</li><li>Uses the pier length you guessed</li><li>Can't see your lot</li></ul></div>
+      <div class="next"><p class="k">The real number (next)</p><h3>A Waterfront Consultation</h3>
+        <ul><li>David looks at your lot on the big screen</li><li>You design your dock together, to CAMA rules</li><li>You leave with a real quote</li></ul></div>
+    </div>
+
+    <div class="cal" id="book">
+      <h2>Pick a time with David</h2>
+      <p>At our Wilmington office or on your property. Plan on about an hour.</p>
+      <iframe id="ptCal" title="Pick a time for your Waterfront Consultation" src="about:blank"></iframe>
+    </div>
+
+    <div class="alt">
+      <button class="btn ghost" id="textBtn" type="button">I'd rather David just text me</button>
+      <p class="thanks" id="textThanks">Done. David will text you shortly from (910) 541-9769.</p>
+      <p class="precall">Heads up: David may call from <b>(910) 541-9769</b> to check a couple of things about your lot. Save the number so you know it's him.</p>
+    </div>
+
+    <div class="missing">
+      <h3>A ballpark is a start.<br>Your lot decides the real number.</h3>
+      <p>No calculator can see your lot. These are the things that turn a range into a real number:</p>
+      <ul class="cant">
+        <li><span class="n">1</span><span><b>Your real walk to the water.</b> How far it is across the marsh to water deep enough for a boat.</span></li>
+        <li><span class="n">2</span><span><b>Depth at low tide</b> where the dock ends.</span></li>
+        <li><span class="n">3</span><span><b>What's under the mud.</b> It decides how deep the pilings go.</span></li>
+        <li><span class="n">4</span><span><b>What CAMA allows on your lot:</b> how far out, how wide, how close to your neighbor's line.</span></li>
+        <li><span class="n">5</span><span><b>The power run</b> from your house to the dock.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="creds"><span>13 years</span><span>200+ jobs</span><span>Google 4.9&#9733;</span><span>NC License 74511</span><span>2022 SBA Subcontractor of the Year</span></div>
+</div>
+</div>
+<script>
+(function(){
+  'use strict';
+  var ENDPOINT='https://logan-lead-relay.spencer-80c.workers.dev/quote';
+  var WIDGET='https://api.leadconnectorhq.com/widget/booking/7F3sbUv4JO7P6gSHOf8q'; // Waterfront Consultation
+  var d={}; try{ d=JSON.parse(sessionStorage.getItem('lm_pt')||'{}')||{}; }catch(e){ d={}; }
+  function $(s){return document.querySelector(s)}
+  function track(n){ try{ if(window.fbq) fbq('trackCustom','PriceTool_'+n); }catch(e){} }
+  if(d.first){ $('#rvTitle').textContent=d.first+', your ballpark is on its way'; }
+  if(d.summary){ $('#rvPicks').textContent=d.summary; }
+  if(d.email){ $('#rvSent').textContent='We just emailed your ballpark price to '+d.email+'. If you don\u2019t see it in a few minutes, check your spam folder.'; }
+  var q=new URLSearchParams();
+  [['first_name',d.first],['last_name',d.last],['phone',d.phone],['email',d.email],['address',d.address]].forEach(function(p){ if(p[1]) q.set(p[0],p[1]); });
+  q.set('utm_source','price-tool'); q.set('utm_medium','website');
+  $('#ptCal').src=WIDGET+'?'+q.toString();
+  if(!d.phone){ $('#textBtn').style.display='none'; }
+  $('#textBtn').addEventListener('click',function(){
+    var b=this;
+    fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},
+      body:new URLSearchParams({intent:'text-me',full_name:d.name||'',phone:d.phone||'',email:d.email||'',page_url:location.href.slice(0,500)}).toString()}).catch(function(){});
+    b.style.display='none'; $('#textThanks').style.display='block'; track('text_me');
+  });
+  track('book_page');
+})();
+</script>
+</body>
+</html>

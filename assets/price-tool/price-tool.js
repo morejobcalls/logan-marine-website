@@ -159,6 +159,14 @@
     attempt(1).then(function(){
       btn.removeAttribute('aria-busy');
       track('submit'); try{ if(window.fbq) fbq('track','Lead',{content_name:'Price Tool'}); }catch(_){}
+      // Straight to the booking page (Spencer 12/31). If the browser blocks storage, show the in-page version instead.
+      try{
+        var nm=S.lead.name.split(/\s+/), pk=S.features.map(function(id){return FEATURES.filter(function(f){return f.id===id})[0].name.toLowerCase()});
+        var wk=WALKS.filter(function(w){return w.id===S.walk})[0];
+        sessionStorage.setItem('lm_pt',JSON.stringify({first:nm[0],last:nm.slice(1).join(' '),name:S.lead.name,phone:S.lead.phone,email:S.lead.email,address:S.lead.address,
+          summary:'Your '+layoutName()+(pk.length?' with '+pk.join(', '):'')+', '+wk.name.toLowerCase()+' of pier.'}));
+        location.href='book/'; return;
+      }catch(_){}
       render(); go(6);
     },function(x){ btn.removeAttribute('aria-busy'); $('#err').textContent=x.msg; });
   });
