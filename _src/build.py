@@ -15,11 +15,12 @@ PREVIEW = True            # True = noindex on every page + robots.txt Disallow. 
 SITE = "https://loganmarine.com"
 PHONE = "910-319-7690"    # main office line from the current site. Tracked line: see TRACKED_PHONE in assets/site.js
 EMAIL = "info@loganmarine.com"
-STREET = "8209 Market St, Unit A-300"
+STREET = "406 Biscayne Dr"
 CITY, REGION, ZIP = "Wilmington", "NC", "28411"
 BOOKING_URL = "https://docks.loganmarines.com/consultation-b"   # Waterfront Consultation calendar (GHL)
 PRICE_PATH = "instant-quote/"                                    # price tool, built separately
 INSTAGRAM = "https://www.instagram.com/loganmarinenc/"
+FACEBOOK = "https://www.facebook.com/profile.php?id=100063821761882"
 LICENSE = "74511"
 GOOGLE_RATING = "4.9"
 CAREERS_FORM = "https://forms.gle/SSGc8jnCFjSTkCRu7"
@@ -30,6 +31,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 IMGS = json.load(open(os.path.join(os.path.dirname(__file__), "images.json")))
 PHONE_DIGITS = re.sub(r"\D", "", PHONE)
 PROTECTED = ("instant-quote", os.path.join("assets", "price-tool"))
+RETIRED = [("career-opportunities/", "about-us/")]   # David 12/23: no careers page
 esc = html.escape
 
 # ---------------------------------------------------------------- images
@@ -120,7 +122,6 @@ ABOUT = [
  ("how-to-find/", "How to Hire a Marine Contractor"),
  ("faq/", "FAQ"),
  ("schedule-consultation/", "Waterfront Consultation"),
- ("career-opportunities/", "Careers"),
 ]
 
 # ---------------------------------------------------------------- chrome
@@ -128,9 +129,9 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap">')
 
 def brand_lockup():
-    """Circle signal-flag logo + the script "Logan / MARINE" wordmark (always the PNG, never a font)."""
-    return ('<img class="flag" src="@/assets/brand/logo-192.webp" width="48" height="48" alt="">'
-            '<img class="wm" src="@/assets/brand/wordmark-navy.png" width="763" height="416" alt="Logan Marine">')
+    """The script "Logan / MARINE" signature on its own (David 12/23: the two logos are kept apart;
+    the round flag logo lives in the home hero and the footer). Always the PNG, never a font."""
+    return '<img class="wm" src="@/assets/brand/wordmark-navy.png" width="763" height="416" alt="Logan Marine">'
 
 def dd(items):
     return '<ul class="dd">' + "".join(f'<li><a href="@/{p}">{esc(n)}</a></li>' for p, n, *_ in items) + "</ul>"
@@ -141,7 +142,7 @@ def header():
            f'<li><button type="button" aria-haspopup="true">Areas{ICON["caret"]}</button>{dd(AREAS)}</li>'
            f'<li><button type="button" aria-haspopup="true">Our Work{ICON["caret"]}</button>{dd(WORK)}</li>'
            f'<li><button type="button" aria-haspopup="true">About{ICON["caret"]}</button>{dd(ABOUT)}</li>'
-           f'<li><a href="@/faq/">FAQ</a></li>'
+           f'<li><a href="@/bridges/">Bridges</a></li>'
            f'</ul></nav>')
     top = (f'<div class="topbar"><div class="wrap"><div class="tb-items"><span>Serving the Cape Fear coast since 2013</span>'
            f'<span>NC License #{LICENSE}</span><span>{GOOGLE_RATING}&#9733; on Google</span></div>'
@@ -156,7 +157,7 @@ def header():
     mnav = (f'<div class="mnav" id="mnav" aria-label="Menu"><div class="mnav-top">'
             f'<a class="brand" href="@/" aria-label="Logan Marine home">{brand_lockup()}</a>'
             f'<button class="menu-btn" type="button" data-menu-close aria-label="Close menu">{ICON["x"]}</button></div>'
-            f'<a class="mnav-link" href="@/">Home</a>'
+            f'<a class="mnav-link" href="@/">Home</a><a class="mnav-link" href="@/bridges/">Bridges</a>'
             f'{grp("Services", [("services/", "All Services")] + SERVICES)}{grp("Areas We Serve", AREAS)}{grp("Our Work", WORK)}{grp("About", ABOUT)}'
             f'{btn_price()}{btn_book()}{tel(cls="btn btn-line", icon=True, label="Call " + PHONE)}</div>')
     return top + hdr + mnav
@@ -168,7 +169,7 @@ def actionbar():
 def footer():
     svc = "".join(f'<li><a href="@/{p}">{esc(n)}</a></li>' for p, n, *_ in SERVICES)
     ar = "".join(f'<li><a href="@/{p}">{esc(n)}</a></li>' for p, n in AREAS)
-    co = "".join(f'<li><a href="@/{p}">{esc(n)}</a></li>' for p, n in ABOUT[:3] + [("testimonials/", "Testimonials"), ("videos/", "Videos"), ("career-opportunities/", "Careers"), ("privacy-policy/", "Privacy Policy")])
+    co = "".join(f'<li><a href="@/{p}">{esc(n)}</a></li>' for p, n in ABOUT[:3] + [("testimonials/", "Testimonials"), ("videos/", "Videos"), ("privacy-policy/", "Privacy Policy")])
     return (f'<footer class="site-footer"><div class="sig"><div class="wrap">'
             f'<img class="wm" src="@/assets/brand/wordmark-white.png" width="763" height="416" alt="Logan Marine" loading="lazy">'
             f'<div class="sig-cz">Design <i>|</i> Build</div><div class="sig-tag">Vitalizing your waterfront real estate</div></div></div>'
@@ -176,7 +177,7 @@ def footer():
             f'<div><div class="fbrand"><img src="@/assets/brand/logo-192.webp" width="62" height="62" alt="" loading="lazy"><b>Dock Solid</b></div>'
             f'<address class="nap">Logan Marine LLC<br>{esc(STREET)}<br>{CITY}, {REGION} {ZIP}<br>{tel()}<br><a href="mailto:{EMAIL}">{EMAIL}</a></address>'
             f'<p style="margin-top:14px">NC License #{LICENSE}<br>Serving New Hanover, Brunswick, Pender and Onslow Counties</p>'
-            f'<p><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram @loganmarinenc</a></p></div>'
+            f'<p><a href="{FACEBOOK}" target="_blank" rel="noopener">Facebook</a> &middot; <a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram @loganmarinenc</a></p></div>'
             f'<div><h4>Services</h4><ul>{svc}</ul></div><div><h4>Areas</h4><ul>{ar}</ul></div><div><h4>Company</h4><ul>{co}</ul>'
             f'<div style="margin-top:18px">{btn_price(cls="btn btn-price")}</div></div></div>'
             f'<div class="fbottom"><span>&copy; <span id="yr">2026</span> Logan Marine LLC. All rights reserved.</span>'
@@ -200,9 +201,10 @@ def hero(h1, lead, image, eyebrow="", alt="", size="", ctas="price", crumbs=None
     nt = (f'<p class="hero-note">Or call or text {tel()}. Your ballpark price comes by email.</p>' if (note and ctas == "price")
           else (f'<p class="hero-note">Or call or text {tel()}.</p>' if note and ctas else ""))
     im = img(image, alt or h1, cls="hero-img", eager=True, prefer=1600) if image else ""
+    flag = '<img class="hero-flag" src="@/assets/brand/logo-400.webp" width="400" height="400" alt="Logan Marine flag logo">' if tag else ""
     lead_html = f'<p class="lead">{lead}</p>' if lead else ""
     return (f'<section class="hero {size}">{im}<div class="wrap">{cr}{eb}<h1>{h1}</h1>{lead_html}'
-            f'{"<div class=btn-row>" + b + "</div>" if b else ""}{nt}</div></section>')
+            f'{"<div class=btn-row>" + b + "</div>" if b else ""}{nt}{flag}</div></section>')
 
 def trust():
     return ('<section class="trust" aria-label="Why Logan Marine"><ul>'
@@ -344,7 +346,7 @@ def org_schema():
         "founder": {"@type": "Person", "name": "David Logan"}, "foundingDate": "2013",
         "description": "Marine construction contractor in Wilmington, NC: docks, piers, gazebos, boat lifts, floating docks, driven pilings, bulkheads, marinas, boardwalks and bridges on the southeastern North Carolina coast.",
         "areaServed": [{"@type": "City", "name": n + ", NC"} for _, n in AREAS] + [{"@type": "AdministrativeArea", "name": c + " County, NC"} for c in ("New Hanover", "Brunswick", "Pender", "Onslow")],
-        "sameAs": [INSTAGRAM],
+        "sameAs": [FACEBOOK, INSTAGRAM],
     }
 
 def service_schema(name, path, desc, area=None):
@@ -452,6 +454,11 @@ def build():
     d = d.replace(f'<link rel="canonical" href="{SITE}/404/">', "")
     write("404.html", d)
     # sitemap (+ page-sitemap.xml / sitemap_index.xml, the Yoast addresses Google already knows)
+    # retired pages: a stub that forwards (the real 301 is set at the host on go-live, see redirects.md)
+    for old, new in RETIRED:
+        write(os.path.join(old, "index.html"), f'<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
+              f'<meta http-equiv="refresh" content="0; url=../{new}"><link rel="canonical" href="{SITE}/{new}"><title>Page moved | Logan Marine</title></head>'
+              f'<body><h1>This page has moved</h1><p><a href="../{new}">Continue to Logan Marine</a></p></body></html>\n')
     urls = "".join(f"<url><loc>{SITE}/{p['path']}</loc></url>" for p in PAGES)
     sm = f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n'
     write("sitemap.xml", sm); write("page-sitemap.xml", sm)

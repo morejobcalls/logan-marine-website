@@ -60,7 +60,7 @@ def about():
             + sec('<div class="owner">' + f'<img src="@/assets/brand/david-logan-900.webp" srcset="@/assets/brand/david-logan-480.webp 480w, @/assets/brand/david-logan-900.webp 900w" sizes="(min-width:900px) 360px, 100vw" width="900" height="1200" alt="David Logan, founder of Logan Marine" loading="lazy">'
                   '<div class="prose"><span class="eyebrow">Founder &middot; Design/Build Contractor</span><h2>David Logan</h2>'
                   "<p>Founded by J. David Logan, our journey began with a simple vision: merge craftsmanship with passion. Since 2013 we've built on the waters of the Cape Fear coast with a steady commitment to quality.</p>"
-                  "<p>David has 25+ years in construction and oversees every Logan Marine project. Logan Marine has completed 200+ waterfront jobs, holds NC contractor license #" + LICENSE + ", and was named the 2022 SBA Subcontractor of the Year.</p>"
+                  "<p>David oversees every Logan Marine project. In 13 years Logan Marine has completed 200+ waterfront jobs, holds NC contractor license #" + LICENSE + ", and was named the 2022 SBA Subcontractor of the Year.</p>"
                   f'<div class="btn-row">{btn_book(cls="btn btn-navy")}</div></div></div>')
             + sec('<div class="prose">'
                   "<h2>Our expertise</h2><p>Backed by over 225,000 hours of combined experience, our team knows every part of construction, from the precision of custom building to the toughness marine projects demand.</p>"
@@ -255,4 +255,4 @@ def videos():
 
 
 def register():
-    about(); testimonials(); how_to_find(); faq(); consult(); careers(); privacy(); videos()
+    about(); testimonials(); how_to_find(); faq(); consult(); privacy(); videos()
